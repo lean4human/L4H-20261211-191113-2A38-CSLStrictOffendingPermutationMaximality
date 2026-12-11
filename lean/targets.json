@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-191113-2A38-CSLStrictOffendingPermutationMaximality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every $n\\ge4$ and every other fixed inductive strategy $S$ of length $n$, $C_n(S)<C_n(\\mathrm{CSL})$? Hiveley gives $4,35,244,1813,14740,\\ldots$ as the initial counts for CSL, starting at length four.",
+          "title": "Hiveley’s strict maximality conjecture for CSL in Permutation Wordle",
+          "value": "The comparison asks whether a single fixed inductive strategy uniquely maximizes the number of secrets that cause repeated incorrect information at each length."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge4$，以及同长度的每一种其他固定归纳策略 $S$，是否都有 $C_n(S)<C_n(\\mathrm{CSL})$？Hiveley 给出的 CSL 计数从长度四起依次为 $4,35,244,1813,14740,\\ldots$。",
+          "title": "Hiveley 的排列 Wordle 中 CSL 致重复排列数严格最大性猜想",
+          "value": "这个比较检验在每个长度是否由同一个固定归纳策略唯一达到致重复排列数的最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aurora Hiveley"
+        ],
+        "locator": "Section Four, printed page 100, second paragraph of the conclusion. Sections One and Two give the game and strategy definitions.",
+        "path": "README.md",
+        "prior_credit": "Aurora Hiveley proposed the strict comparison. The Trureturing team supplied the length four counterexample.",
+        "revision": "dcbe8c612c458fb9d1b5ac864fe7400d3af1ce36",
+        "sha256": "bea93403dae7e87774dfb83fdd252e4de67bbb88a4e09914b4af31829f665486"
+      },
+      "state": "preparing",
+      "target_digest": "1736f9e9f0f7fff20ef314e232ce137e1eeba8bd5c86327cb2033cf71cfeeae5"
+    }
+  }
 }
