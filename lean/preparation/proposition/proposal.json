@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The secret and every guess are permutations of $[n]=\\{1,\\ldots,n\\}$. Start from the identity.",
+      "id": "game-domain-and-start",
+      "lean_fragment": "def Hiveley.guess {n : ℕ} (top : Hiveley.LegalTop n) (secret : Equiv.Perm (Fin n)) :\n    ℕ → Equiv.Perm (Fin n)\n  | 0 => Equiv.refl _",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each step permanently lock the correct positions and list the remaining positions in increasing order. When $k$ positions remain, move the entry at rank $j$ to rank $S[k](j)$ among those positions, using the same preselected component throughout the game.",
+      "id": "locking-and-destination",
+      "lean_fragment": "  let positions := Hiveley.wrong secret current\n  let ranks := (List.nodup_finRange n).filter _ |>.getEquiv positions\n  let sources := ranks.permCongr (Hiveley.component top positions.length).symm\n  (sources.subtypeCongr (Equiv.refl _)).trans current",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fixed inductive strategy has the right cyclic shift $[2,3,\\ldots,k,1]$ at every size $2\\le k<n$ and an arbitrary derangement at size $n$.",
+      "id": "fixed-inductive-strategy",
+      "lean_fragment": "def Hiveley.component {n : ℕ} (top : Hiveley.LegalTop n) (k : ℕ) : Equiv.Perm (Fin k) :=\n  if h : k = n then (finCongr h.symm).permCongr top.val else finRotate k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The game is finished when all positions are correct. A single incorrect position cannot occur for two permutations.",
+      "id": "terminal-and-single-position",
+      "lean_fragment": "def Hiveley.wrong {n : ℕ} (secret current : Equiv.Perm (Fin n)) : List (Fin n) :=\n  (List.finRange n).filter fun i => current i ≠ secret i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "CSL has the left cyclic shift $[n,1,2,\\ldots,n-1]$ at size $n$.",
+      "id": "csl-top",
+      "lean_fragment": "def Hiveley.csl (n : ℕ) (hn : 4 ≤ n) : Hiveley.LegalTop n :=\n  ⟨(finRotate n).symm, by",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A secret is offending for $S$ if some position has the same incorrect entry on two distinct guesses.",
+      "id": "offending-secret",
+      "lean_fragment": "abbrev Hiveley.repeatsAt {n : ℕ} (top : Hiveley.LegalTop n) (secret : Equiv.Perm (Fin n))\n    (s t : ℕ) : Prop :=\n  ∃ i : Fin n, Hiveley.guess top secret s i ≠ secret i ∧ Hiveley.guess top secret s i = Hiveley.guess top secret t i\n\ndef Hiveley.offending {n : ℕ} (top : Hiveley.LegalTop n) (secret : Equiv.Perm (Fin n)) : Prop :=\n  ∃ s t : ℕ, s < t ∧ Hiveley.repeatsAt top secret s t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_n(S)$ be the number of offending secrets among all permutations of $[n]$.",
+      "id": "offending-count",
+      "lean_fragment": "noncomputable def Hiveley.offenders {n : ℕ} (top : Hiveley.LegalTop n) : Finset (Equiv.Perm (Fin n)) :=\n  letI : Fintype (Equiv.Perm (Fin n)) := by apply fintypePerm <;> infer_instance\n  open Classical in Finset.univ.filter (Hiveley.offending top)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every $n\\ge4$ and every other fixed inductive strategy $S$ of length $n$, $C_n(S)<C_n(\\mathrm{CSL})$?",
+      "id": "strict-comparison",
+      "lean_fragment": "def Hiveley.claim : Prop :=\n  ∀ (n : ℕ) (hn : 4 ≤ n) (top : Hiveley.LegalTop n), top ≠ Hiveley.csl n hn →\n    (Hiveley.offenders top).card < (Hiveley.offenders (Hiveley.csl n hn)).card\n\ndef wishpool_target_prop : Prop := Hiveley.claim",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dcbe8c612c458fb9d1b5ac864fe7400d3af1ce36",
+  "reading": {
+    "en": {
+      "contribution": "The formalization fixes the rules for each guess, defines which secrets repeat an incorrect entry in the same position, and states the strict comparison at every length from four onward. A tie between two eligible strategies at length four refutes that comparison.",
+      "credit": "Aurora Hiveley proposed the strict comparison in the conclusion of Repetition in Permutation Wordle. The Trureturing team supplied the fixed Lean refutation using a length four tie.",
+      "motivation": "Hiveley used repeated incorrect information to measure wasted guesses in Permutation Wordle. Her conclusion asks whether the left shift at full size with right shifts at all smaller playable sizes yields strictly more offending secrets than every competitor of the same length.",
+      "statement": "Is it true that for every $n\\ge4$ and every other fixed inductive strategy $S$ of length $n$, $C_n(S)<C_n(\\mathrm{CSL})$? Hiveley gives $4,35,244,1813,14740,\\ldots$ as the initial counts for CSL, starting at length four.",
+      "title": "Hiveley’s strict maximality conjecture for CSL in Permutation Wordle"
+    },
+    "zh": {
+      "contribution": "形式化固定每轮猜测的游戏规则，定义哪些秘密排列会使同一个位置重复出现相同的错误条目，并陈述从长度四起的全称严格比较。两个合规的四阶策略得到相同计数，足以否证这项比较。",
+      "credit": "Aurora Hiveley 在《Repetition in Permutation Wordle》的结语提出严格比较。Trureturing 团队的固定版 Lean 否证使用长度四的平手反例。",
+      "motivation": "Hiveley 用重复猜出同一条错误信息来衡量排列 Wordle 中浪费的猜测。她在结语中问，最高阶左移、其余可用阶数右移的策略，是否在每个至少为四的长度都比同长度的其他归纳策略产生更多致重复的秘密排列。",
+      "statement": "对每个 $n\\ge4$，以及同长度的每一种其他固定归纳策略 $S$，是否都有 $C_n(S)<C_n(\\mathrm{CSL})$？Hiveley 给出的 CSL 计数从长度四起依次为 $4,35,244,1813,14740,\\ldots$。",
+      "title": "Hiveley 的排列 Wordle 中 CSL 致重复排列数严格最大性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-191113-2A38-CSLStrictOffendingPermutationMaximality",
+  "review_scope": {
+    "boundary_cases": "Length four is included. The identity is the first guess. The sole size two derangement is the swap. One wrong position is impossible. After a solved guess all positions stay fixed, and a game may also continue indefinitely.",
+    "correspondence": {
+      "conclusion": "For each permitted length and each competing strategy, the competitor has strictly fewer offending secrets than CSL. Both counts range over all secrets of that length.",
+      "correspondence": "Lean indexes positions and values from zero, pairs distinct turns by strict temporal order, filters the finite type of all secret permutations and compares the resulting cardinalities in the direction stated by Hiveley.",
+      "definitions": "Guesses and secrets are permutations. A move fixes correct positions and reorders the other entries by the component selected for their count. A secret is offending when the same incorrect entry appears in the same position on two guess turns.",
+      "hypotheses": "The length is at least four. The strategy uses a predetermined component at each size, a right rotation at each smaller playable size and a derangement at full size. The competing strategy differs from the full size left shift strategy.",
+      "reviewer": "site-review-nawj2LvZ2dalY2tOCOKvmlKUASmiwarnrpDWD4fSWq8",
+      "scope": "The comparison concerns offending secrets of fixed inductive strategies. The published initial sequence is context. General counting, characterization and the weak comparison allowing ties have their own formulations.",
+      "source_statement": "Hiveley states the strict comparison in the second paragraph of the conclusion on page 100. Sections One and Two supply the definition of a strategy, the game and the offending secrets."
+    },
+    "dependencies": "The game, repetition predicate, finite count and universal comparison use the frozen Lean definitions and Mathlib. The fixed Trureturing disproof supplies a separate proof of the negation of that comparison.",
+    "domains": "Lengths and times are natural numbers. Positions and values are elements of a finite initial segment. Legal top components are permutations with no fixed positions, and secret permutations range over the entire finite permutation type.",
+    "nonvacuity": "At length four the two disjoint swaps form a legal top component distinct from the left rotation. Hiveley gives an example of an offending secret at that length and the fixed certificate records offending secrets for both strategies.",
+    "preparer": "site-publication-dcbe8c612c458fb9d1b5ac864fe7400d3af1ce36",
+    "reviewer": "site-review-nawj2LvZ2dalY2tOCOKvmlKUASmiwarnrpDWD4fSWq8",
+    "source_sha256": "bea93403dae7e87774dfb83fdd252e4de67bbb88a4e09914b4af31829f665486",
+    "target_digest": "1736f9e9f0f7fff20ef314e232ce137e1eeba8bd5c86327cb2033cf71cfeeae5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aurora Hiveley"
+    ],
+    "locator": "Section Four, printed page 100, second paragraph of the conclusion. Sections One and Two give the game and strategy definitions.",
+    "path": "README.md",
+    "prior_credit": "Aurora Hiveley proposed the strict comparison. The Trureturing team supplied the length four counterexample.",
+    "revision": "dcbe8c612c458fb9d1b5ac864fe7400d3af1ce36",
+    "sha256": "bea93403dae7e87774dfb83fdd252e4de67bbb88a4e09914b4af31829f665486"
+  },
+  "source_digest": "bea93403dae7e87774dfb83fdd252e4de67bbb88a4e09914b4af31829f665486",
+  "sources": {
+    "README.md": {
+      "sha256": "bea93403dae7e87774dfb83fdd252e4de67bbb88a4e09914b4af31829f665486"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Perm\nimport Mathlib.Data.List.NodupEquivFin\nimport Mathlib.Logic.Equiv.Fin.Rotate\n\nabbrev Hiveley.LegalTop (n : ℕ) := {p : Equiv.Perm (Fin n) // ∀ i, p i ≠ i}\n\ndef Hiveley.csl (n : ℕ) (hn : 4 ≤ n) : Hiveley.LegalTop n :=\n  ⟨(finRotate n).symm, by\n    let : NeZero n := ⟨by omega⟩\n    intro i h\n    have hfix : finRotate n i = i := (Equiv.symm_apply_eq _).mp h |>.symm\n    have hadd : i + 1 = i := (finRotate_apply i).symm.trans hfix\n    have hzero : (1 : Fin n) = 0 := add_left_cancel (by simpa only [add_zero] using hadd)\n    have hval := congrArg Fin.val hzero\n    change 1 % n = 0 at hval\n    rw [Nat.mod_eq_of_lt (by omega : 1 < n)] at hval\n    exact Nat.one_ne_zero hval⟩\n\n/-- The increasing list of positions whose current entries are incorrect. -/\ndef Hiveley.wrong {n : ℕ} (secret current : Equiv.Perm (Fin n)) : List (Fin n) :=\n  (List.finRange n).filter fun i => current i ≠ secret i\n\ndef Hiveley.component {n : ℕ} (top : Hiveley.LegalTop n) (k : ℕ) : Equiv.Perm (Fin k) :=\n  if h : k = n then (finCongr h.symm).permCongr top.val else finRotate k\n\n/-- A component sends each item to its destination. A new position therefore reads from the\ninverse component on the wrong positions. The complement is fixed. -/\ndef Hiveley.next {n : ℕ} (top : Hiveley.LegalTop n) (secret current : Equiv.Perm (Fin n)) :\n    Equiv.Perm (Fin n) :=\n  let positions := Hiveley.wrong secret current\n  let ranks := (List.nodup_finRange n).filter _ |>.getEquiv positions\n  let sources := ranks.permCongr (Hiveley.component top positions.length).symm\n  (sources.subtypeCongr (Equiv.refl _)).trans current\n\n/-- Time zero is the identity guess, numbered one in the paper. -/\ndef Hiveley.guess {n : ℕ} (top : Hiveley.LegalTop n) (secret : Equiv.Perm (Fin n)) :\n    ℕ → Equiv.Perm (Fin n)\n  | 0 => Equiv.refl _\n  | t + 1 => Hiveley.next top secret (Hiveley.guess top secret t)\n\nabbrev Hiveley.repeatsAt {n : ℕ} (top : Hiveley.LegalTop n) (secret : Equiv.Perm (Fin n))\n    (s t : ℕ) : Prop :=\n  ∃ i : Fin n, Hiveley.guess top secret s i ≠ secret i ∧ Hiveley.guess top secret s i = Hiveley.guess top secret t i\n\ndef Hiveley.offending {n : ℕ} (top : Hiveley.LegalTop n) (secret : Equiv.Perm (Fin n)) : Prop :=\n  ∃ s t : ℕ, s < t ∧ Hiveley.repeatsAt top secret s t\n\nnoncomputable def Hiveley.offenders {n : ℕ} (top : Hiveley.LegalTop n) : Finset (Equiv.Perm (Fin n)) :=\n  letI : Fintype (Equiv.Perm (Fin n)) := by apply fintypePerm <;> infer_instance\n  open Classical in Finset.univ.filter (Hiveley.offending top)\n\n/-- The strict comparison in Hiveley's conclusion for every length at least four and every\nother fixed inductive strategy with a legal top component. -/\ndef Hiveley.claim : Prop :=\n  ∀ (n : ℕ) (hn : 4 ≤ n) (top : Hiveley.LegalTop n), top ≠ Hiveley.csl n hn →\n    (Hiveley.offenders top).card < (Hiveley.offenders (Hiveley.csl n hn)).card\n\ndef wishpool_target_prop : Prop := Hiveley.claim\n",
+    "state": "preparing",
+    "target_digest": "1736f9e9f0f7fff20ef314e232ce137e1eeba8bd5c86327cb2033cf71cfeeae5"
+  },
+  "target_id": "proposition"
+}
