@@ -24,6 +24,30 @@
           "value": "这个比较检验在每个长度是否由同一个固定归纳策略唯一达到致重复排列数的最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "Length four is included. The identity is the first guess. The sole size two derangement is the swap. One wrong position is impossible. After a solved guess all positions stay fixed, and a game may also continue indefinitely.",
+        "correspondence": {
+          "conclusion": "For each permitted length and each competing strategy, the competitor has strictly fewer offending secrets than CSL. Both counts range over all secrets of that length.",
+          "correspondence": "Lean indexes positions and values from zero, pairs distinct turns by strict temporal order, filters the finite type of all secret permutations and compares the resulting cardinalities in the direction stated by Hiveley.",
+          "definitions": "Guesses and secrets are permutations. A move fixes correct positions and reorders the other entries by the component selected for their count. A secret is offending when the same incorrect entry appears in the same position on two guess turns.",
+          "hypotheses": "The length is at least four. The strategy uses a predetermined component at each size, a right rotation at each smaller playable size and a derangement at full size. The competing strategy differs from the full size left shift strategy.",
+          "reviewer": "site-review-nawj2LvZ2dalY2tOCOKvmlKUASmiwarnrpDWD4fSWq8",
+          "scope": "The comparison concerns offending secrets of fixed inductive strategies. The published initial sequence is context. General counting, characterization and the weak comparison allowing ties have their own formulations.",
+          "source_statement": "Hiveley states the strict comparison in the second paragraph of the conclusion on page 100. Sections One and Two supply the definition of a strategy, the game and the offending secrets."
+        },
+        "dependencies": "The game, repetition predicate, finite count and universal comparison use the frozen Lean definitions and Mathlib. The fixed Trureturing disproof supplies a separate proof of the negation of that comparison.",
+        "domains": "Lengths and times are natural numbers. Positions and values are elements of a finite initial segment. Legal top components are permutations with no fixed positions, and secret permutations range over the entire finite permutation type.",
+        "evidence": {
+          "audit_sha256": "d58371ffd30f7427073584921ce00ad832b50da85ad83399538e520339fc7750",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2921ae229d5174e0fbe4804dde9e2bdf923401a56c3809859efcabfcb4a0bb50"
+        },
+        "nonvacuity": "At length four the two disjoint swaps form a legal top component distinct from the left rotation. Hiveley gives an example of an offending secret at that length and the fixed certificate records offending secrets for both strategies.",
+        "preparer": "site-publication-dcbe8c612c458fb9d1b5ac864fe7400d3af1ce36",
+        "reviewer": "site-review-nawj2LvZ2dalY2tOCOKvmlKUASmiwarnrpDWD4fSWq8",
+        "source_sha256": "bea93403dae7e87774dfb83fdd252e4de67bbb88a4e09914b4af31829f665486",
+        "target_digest": "1736f9e9f0f7fff20ef314e232ce137e1eeba8bd5c86327cb2033cf71cfeeae5"
+      },
       "source": {
         "authors": [
           "Aurora Hiveley"
@@ -34,7 +58,7 @@
         "revision": "dcbe8c612c458fb9d1b5ac864fe7400d3af1ce36",
         "sha256": "bea93403dae7e87774dfb83fdd252e4de67bbb88a4e09914b4af31829f665486"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1736f9e9f0f7fff20ef314e232ce137e1eeba8bd5c86327cb2033cf71cfeeae5"
     }
   }
